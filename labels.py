@@ -40,9 +40,16 @@ HEART_DISEASE_LABELS = {
 }
 
 HEART_DISEASE_COLORS = {
-    "No Heart Disease": "#636EFA",   # green
-    "Heart Disease": "#19D3F3",      # red
+    "No Heart Disease": "#636efa", 
+    "Heart Disease": "#19d3f3",     
 }
+
+FASTING_BS_LABELS = {
+    0: "Normal",
+    1: "Pre-diabetic / Diabetic",
+}
+
+BLOOD_PRESSURE_CATEGORY_ORDER = ["Normal (<120)", "Elevated (120\u2013129)", "Hypertension (130+)"]
 
 # Friendly display names for the numeric feature dropdown
 NUMERIC_FEATURE_LABELS = {
@@ -65,6 +72,8 @@ CATEGORICAL_FEATURE_LABELS = {
 
 def apply_display_labels(df):
     """Return a COPY of df with human-readable labels for display purposes only."""
+    import pandas as pd
+
     display_df = df.copy()
     display_df["ChestPainType"] = display_df["ChestPainType"].map(CHEST_PAIN_LABELS)
     display_df["RestingECG"] = display_df["RestingECG"].map(RESTING_ECG_LABELS)
@@ -72,4 +81,10 @@ def apply_display_labels(df):
     display_df["Sex"] = display_df["Sex"].map(SEX_LABELS)
     display_df["ST_Slope"] = display_df["ST_Slope"].map(ST_SLOPE_LABELS)
     display_df["HeartDisease"] = display_df["HeartDisease"].map(HEART_DISEASE_LABELS)
+    display_df["FastingBS_Label"] = display_df["FastingBS"].map(FASTING_BS_LABELS)
+    display_df["BloodPressureCategory"] = pd.cut(
+        df["RestingBP"],
+        bins=[-float("inf"), 119, 129, float("inf")],
+        labels=BLOOD_PRESSURE_CATEGORY_ORDER,
+    )
     return display_df
