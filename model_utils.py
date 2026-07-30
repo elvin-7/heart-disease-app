@@ -1,13 +1,13 @@
 """
 Shared data loading, preprocessing, and model training utilities.
-Used by app.py (dashboard) and pages/1_Predict.py (prediction form).
+Used by Dashboard.py and pages/1_Predict.py (prediction form).
 """
 
 import pandas as pd
 import streamlit as st
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import MinMaxScaler
-from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import RandomForestClassifier
 
 # Full feature set (all columns after one-hot encoding, target excluded).
 FEATURES = [
@@ -28,8 +28,10 @@ FEATURES = [
     "ST_Slope_Up",
 ]
 
-# Best hyperparameters, from GridSearchCV on your notebook's data (metric: manhattan, k=19).
-BEST_PARAMS = {"n_neighbors": 19, "metric": "manhattan"}
+# Best hyperparameters, from GridSearchCV comparing multiple models on your notebook's data.
+# Random Forest was selected as the best performer (89.13% test accuracy),
+# outperforming KNN, Logistic Regression, SVM, Naive Bayes, and Decision Tree.
+BEST_PARAMS = {"max_depth": 15, "min_samples_split": 5, "n_estimators": 300}
 
 RANDOM_STATE = 417
 
@@ -46,7 +48,7 @@ def load_data():
 @st.cache_resource
 def train_model():
     """
-    Train (once, cached) the KNN model using the same pipeline you used in your
+    Train (once, cached) the Random Forest model using the same pipeline you used in your
     notebook: one-hot encode categoricals, split, scale, fit.
 
     NOTE: this trains fresh on every deploy for reproducibility/simplicity.
@@ -67,15 +69,20 @@ def train_model():
     X_train_scaled = scaler.fit_transform(X_train[FEATURES])
     X_test_scaled = scaler.transform(X_test[FEATURES])
 
-    knn = KNeighborsClassifier(**BEST_PARAMS)
-    knn.fit(X_train_scaled, y_train)
+    model = RandomForestClassifier(random_state=RANDOM_STATE, **BEST_PARAMS)
+    model.fit(X_train_scaled, y_train)
 
-    test_accuracy = knn.score(X_test_scaled, y_test)
+    test_accuracy = model.score(X_test_scaled, y_test)
+
+    feature_importances = pd.Series(
+        model.feature_importances_, index=FEATURES
+    ).sort_values(ascending=False)
 
     return {
-        "model": knn,
+        "model": model,
         "scaler": scaler,
         "features": FEATURES,
         "test_accuracy": test_accuracy,
         "columns_after_encoding": X.columns.tolist(),
+        "feature_importances": feature_importances,
     }

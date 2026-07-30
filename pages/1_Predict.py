@@ -5,7 +5,7 @@ st.set_page_config(page_title="Predict | Heart Disease", page_icon="❤️", lay
 
 st.title("❤️ Heart Disease Risk Predictor")
 st.write(
-    "This tool estimates heart disease risk using a K-Nearest Neighbors model "
+    "This tool estimates heart disease risk using a Random Forest model "
     "trained on the dataset explored in the **Dashboard** page."
 )
 
@@ -13,7 +13,7 @@ bundle = train_model()
 model = bundle["model"]
 scaler = bundle["scaler"]
 
-st.caption(f"Model test accuracy: **{bundle['test_accuracy']*100:.2f}%** (KNN, k={model.n_neighbors})")
+st.caption(f"Model test accuracy: **{bundle['test_accuracy']*100:.2f}%** (Random Forest, {model.n_estimators} trees)")
 
 st.divider()
 st.subheader("Enter patient information")
@@ -87,7 +87,7 @@ if st.button("Predict", type="primary", use_container_width=True):
         st.success(f"✅ Low risk indicators — estimated probability: {probability*100:.1f}%")
 
     st.caption(
-        "This is a KNN model trained on a public research dataset for a class capstone project. "
+        "This is a Random Forest model trained on a public research dataset for a class capstone project. "
         "It is not a medical diagnostic tool and should not be used for real clinical decisions."
     )
 
