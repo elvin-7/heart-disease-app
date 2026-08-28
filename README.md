@@ -15,6 +15,8 @@
 ## OVERVIEW
 This project analyzes clinical patient data to predict heart disease risk and delivers those insights through an interactive web dashboard and prediction tool. It was completed as a capstone project for Blossom Academy's data analytics program, covering the full pipeline from raw data to a deployed, public-facing application.
 
+The app can be accessed [here.](https://cardio--check.streamlit.app/)
+
 ## DATA SOURCE
 This dataset was created by combining different datasets. In this dataset, 5 heart datasets are combined over 11 common features which makes it the largest heart disease dataset available so far for research purposes. The five datasets used for its curation are:
 
@@ -45,17 +47,17 @@ Final dataset: 918 observations
 12. HeartDisease: output class [1: heart disease, 0: Normal]
 
 ## TOOLS
-- **Python** — pandas, NumPy, scikit-learn, matplotlib, seaborn
-- **Jupyter Notebook** — data cleaning, EDA, and model development
-- **Streamlit** — interactive dashboard and prediction app
-- **Plotly** — interactive data visualizations
-- **Git & GitHub** — version control and deployment
-- **Streamlit Community Cloud** — app hosting
-- **Microsoft PowerPoint** — project presentation
+- **Python** —> pandas, NumPy, scikit-learn, matplotlib, seaborn
+- **Jupyter Notebook** —> data cleaning, EDA, and model development
+- **Streamlit** —> interactive dashboard and prediction app
+- **Plotly** —> interactive data visualizations
+- **Git & GitHub** —> version control and deployment
+- **Streamlit Community Cloud** —> app hosting
+- **Microsoft PowerPoint** —> project presentation
 
 ## DATA PROCESSING
 - Removed 1 row with an invalid resting blood pressure value of 0
-- Identified 172 rows with a cholesterol value of 0 as non-random missing data — 88% of those rows belonged to patients with heart disease — and imputed each using the median cholesterol within its own diagnosis group
+- Identified 172 rows with a cholesterol value of 0 as non-random missing data. 88% of those rows belonged to patients with heart disease and imputed each using the median cholesterol within its own diagnosis group
 - One-hot encoded categorical features (sex, chest pain type, resting ECG, exercise angina, ST slope)
 - Scaled numeric features using MinMaxScaler
 - Split data 85%/15% into training and test sets
@@ -66,12 +68,12 @@ Final dataset: 918 observations
 - Feature engineering and categorical encoding
 - Model comparison and selection across multiple algorithms
 - Hyperparameter tuning with GridSearchCV and cross-validation
-- Model evaluation (accuracy, precision, recall, F1 score, ROC-AUC)
+- Model evaluation
 - Dashboard development and deployment
 - Data storytelling and presentation design
 
 ## OBJECTIVES/PROBLEM STATEMENT
-Cardiovascular disease is the leading cause of death worldwide, and much of clinical screening still relies on patients noticing and reporting symptoms. This project set out to test whether clinical measurements alone could predict heart disease risk — including in patients who show no symptoms at all — and to package that model into a tool usable by a non-technical audience.
+Cardiovascular disease is the leading cause of death worldwide, and much of clinical screening still relies on patients noticing and reporting symptoms. This project set out to test whether clinical measurements alone could predict heart disease risk including in patients who show no symptoms at all and to package that model into a tool usable by a non-technical audience.
 
 ## DATA ANALYSIS AND VISUALIZATION
 Exploratory analysis examined the relationship between each clinical feature and heart disease diagnosis, including chest pain type, ST slope, exercise-induced angina, cholesterol, and blood pressure. These findings were built into a two-page interactive Streamlit dashboard: a filterable overview covering the strongest predictors, and a prediction tool that estimates risk for a hypothetical patient.
